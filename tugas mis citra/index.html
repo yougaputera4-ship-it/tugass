@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="sip.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: white;
+            font-size: 28px;
+        }
+
+        .game-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .game-desc {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Mode Selection Screen */
+        .mode-screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .mode-title {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 32px;
+        }
+
+        .mode-options {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .mode-btn {
+            padding: 24px 32px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-4px);
+            border-color: #c7d2fe;
+            background: #f0f9ff;
+        }
+
+        .mode-btn.easy {
+            border-color: #bbf7d0;
+            background: #f0fdf4;
+        }
+
+        .mode-btn.easy:hover {
+            border-color: #4ade80;
+            background: #ecfdf5;
+        }
+
+        .mode-btn.hard {
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        .mode-btn.hard:hover {
+            border-color: #f87171;
+            background: #fef2f2;
+        }
+
+        .mode-level {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .mode-desc {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .easy .mode-level {
+            color: #16a34a;
+        }
+
+        .hard .mode-level {
+            color: #dc2626;
+        }
+
+        /* Game Screen Styles */
+        .game-screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .game-title-screen {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .question-counter {
+            background: #e0f2fe;
+            color: #0ea5e9;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            text-align: left;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #c7d2fe;
+            background: #f0f9ff;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-letter {
+            font-weight: 700;
+            margin-right: 12px;
+            min-width: 24px;
+            color: #4f46e5;
+        }
+
+        .true-false-container {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .true-false-btn {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .true-btn:hover:not(:disabled) {
+            border-color: #bbf7d0;
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .false-btn:hover:not(:disabled) {
+            border-color: #fecaca;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .feedback {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .feedback.correct {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 2px solid #bbf7d0;
+        }
+
+        .feedback.incorrect {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 2px solid #fecaca;
+        }
+
+        .feedback i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            width: 100%;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .exit-btn {
+            background: #64748b;
+            color: white;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        .exit-btn:hover {
+            background: #475569;
+        }
+
+        .back-btn {
+            background: #64748b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .back-btn:hover {
+            background: #475569;
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .trophy {
+            font-size: 4rem;
+            color: #f59e0b;
+            margin-bottom: 24px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .result-score {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            color: #475569;
+        }
+
+        /* Input styles for Guess Word and Spelling */
+        .input-container {
+            margin-bottom: 24px;
+        }
+
+        .guess-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .guess-input:focus {
+            outline: none;
+            border-color: #c7d2fe;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .hint-btn {
+            background: #f1f5f9;
+            color: #475569;
+            margin-right: 12px;
+        }
+
+        .hint-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .hint-text {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            color: #92400e;
+        }
+
+        /* Sentence Builder */
+        .words-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .word-btn {
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .word-btn.selected {
+            border-color: #c7d2fe;
+            background: #f0f9ff;
+            color: #4f46e5;
+        }
+
+        .sentence-display {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .game-screen, .mode-screen {
+                padding: 24px;
+            }
+            
+            .game-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .true-false-container, .mode-options {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .mode-btn {
+                padding: 16px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="main-menu">
+            <div class="header">
+                <h1>English Learning Games</h1>
+                <p>Choose a game to improve your English skills!</p>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="selectGame(1)">
+                    <div class="game-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="game-title">English Vocabulary Quiz</h3>
+                    <p class="game-desc">Test your vocabulary knowledge with multiple choice questions</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(2)">
+                    <div class="game-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="game-title">Guess the Word</h3>
+                    <p class="game-desc">Guess the word from the given definition</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(3)">
+                    <div class="game-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="game-title">Sentence Builder</h3>
+                    <p class="game-desc">Arrange words to form grammatically correct sentences</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(4)">
+                    <div class="game-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="game-title">Grammar True or False</h3>
+                    <p class="game-desc">Determine if the grammar statement is true or false</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(5)">
+                    <div class="game-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="game-title">English Adventure Story</h3>
+                    <p class="game-desc">Complete the adventure story by choosing the correct words</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(6)">
+                    <div class="game-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="game-title">Word Matching Game</h3>
+                    <p class="game-desc">Match words with their correct meanings</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(7)">
+                    <div class="game-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="game-title">Spelling Challenge</h3>
+                    <p class="game-desc">Spell the word correctly based on the clue</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(8)">
+                    <div class="game-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="game-title">Daily Conversation Quiz</h3>
+                    <p class="game-desc">Choose the most appropriate response in daily conversations</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(9)">
+                    <div class="game-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="game-title">Tenses Master</h3>
+                    <p class="game-desc">Identify the correct tense for each sentence</p>
+                </div>
+                
+                <div class="game-card" onclick="selectGame(10)">
+                    <div class="game-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3 class="game-title">English Fun Quiz</h3>
+                    <p class="game-desc">Fun and random English questions to test your knowledge</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Selection Screen -->
+        <div id="mode-screen" class="mode-screen">
+            <h2 class="mode-title" id="mode-game-title">Select Difficulty</h2>
+            <div class="mode-options">
+                <div class="mode-btn easy" onclick="startGameWithMode('easy')">
+                    <div class="mode-level">Easy</div>
+                    <div class="mode-desc">10 questions<br>Perfect for beginners</div>
+                </div>
+                <div class="mode-btn hard" onclick="startGameWithMode('hard')">
+                    <div class="mode-level">Hard</div>
+                    <div class="mode-desc">25 questions<br>Challenge yourself!</div>
+                </div>
+            </div>
+            <a href="#" class="btn back-btn" onclick="returnToMenu()">Back to Menu</a>
+        </div>
+
+        <!-- Game Screens -->
+        <div id="game-screen" class="game-screen">
+            <div class="game-header">
+                <h2 class="game-title-screen" id="game-title">Game Title</h2>
+                <div class="question-counter" id="question-counter">Question 1/10</div>
+            </div>
+            
+            <div class="question-text" id="question-text">Question text goes here...</div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Options will be generated here -->
+            </div>
+            
+            <div class="true-false-container" id="true-false-container" style="display: none;">
+                <button class="true-false-btn true-btn" onclick="selectTrueFalse(true)">True</button>
+                <button class="true-false-btn false-btn" onclick="selectTrueFalse(false)">False</button>
+            </div>
+            
+            <div class="input-container" id="input-container" style="display: none;">
+                <input type="text" class="guess-input" id="user-input" placeholder="Type your answer...">
+                <button class="btn hint-btn" id="hint-btn" onclick="toggleHint()">Show Hint</button>
+                <div id="hint-text" class="hint-text" style="display: none;"></div>
+            </div>
+            
+            <div class="words-container" id="words-container" style="display: none;">
+                <!-- Words will be generated here -->
+            </div>
+            
+            <div class="sentence-display" id="sentence-display" style="display: none;">
+                Your sentence will appear here...
+            </div>
+            
+            <div id="feedback" class="feedback" style="display: none;"></div>
+            
+            <button class="btn submit-btn" id="submit-btn" onclick="submitAnswer()">Submit Answer</button>
+            <button class="btn exit-btn" onclick="exitGame()">Exit Game</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="result-screen">
+            <div class="trophy">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h2 class="result-title">Game Complete!</h2>
+            <div class="result-score" id="final-score">Your Score: 0/10</div>
+            <div class="result-message" id="result-message">Keep practicing!</div>
+            <a href="#" class="btn back-btn" onclick="returnToMenu()">Back to Menu</a>
+        </div>
+    </div>
+
+    <script>
+        // Game data with 25 questions for each game
+        const games = [
+            {
+                id: 1,
+                title: "English Vocabulary Quiz",
+                easyQuestions: [
+                    { question: "What does 'happy' mean?", options: ["Sad", "Joyful", "Angry", "Tired"], correct: 1 },
+                    { question: "What is the opposite of 'big'?", options: ["Large", "Huge", "Small", "Great"], correct: 2 },
+                    { question: "What does 'run' mean?", options: ["Walk slowly", "Move quickly on foot", "Sleep", "Eat"], correct: 1 },
+                    { question: "What is a 'book'?", options: ["A type of food", "A collection of written pages", "A vehicle", "A building"], correct: 1 },
+                    { question: "What does 'cold' mean?", options: ["Hot", "Warm", "Low temperature", "Bright"], correct: 2 },
+                    { question: "What is the synonym of 'smart'?", options: ["Stupid", "Intelligent", "Slow", "Lazy"], correct: 1 },
+                    { question: "What does 'beautiful' mean?", options: ["Ugly", "Pretty", "Old", "Broken"], correct: 1 },
+                    { question: "What is a 'car'?", options: ["A fruit", "A vehicle with wheels", "A book", "A drink"], correct: 1 },
+                    { question: "What does 'fast' mean?", options: ["Slow", "Quick", "Heavy", "Light"], correct: 1 },
+                    { question: "What is the opposite of 'day'?", options: ["Morning", "Afternoon", "Night", "Evening"], correct: 2 }
+                ],
+                hardQuestions: [
+                    { question: "What does 'ephemeral' mean?", options: ["Lasting forever", "Lasting for a very short time", "Extremely large", "Very small"], correct: 1 },
+                    { question: "What is the synonym of 'benevolent'?", options: ["Cruel", "Kind", "Angry", "Lazy"], correct: 1 },
+                    { question: "What does 'meticulous' mean?", options: ["Careless", "Very careful and precise", "Fast", "Simple"], correct: 1 },
+                    { question: "What is the antonym of 'gregarious'?", options: ["Sociable", "Friendly", "Shy", "Outgoing"], correct: 2 },
+                    { question: "What does 'ubiquitous' mean?", options: ["Rare", "Present everywhere", "Expensive", "Ancient"], correct: 1 },
+                    { question: "What is the meaning of 'serendipity'?", options: ["Bad luck", "Finding something good without looking for it", "Confusion", "Sadness"], correct: 1 },
+                    { question: "What does 'eloquent' mean?", options: ["Unable to speak", "Fluent and persuasive in speaking", "Quiet", "Rude"], correct: 1 },
+                    { question: "What is the synonym of 'pragmatic'?", options: ["Idealistic", "Practical", "Dreamy", "Unrealistic"], correct: 1 },
+                    { question: "What does 'resilient' mean?", options: ["Weak", "Able to recover quickly", "Fragile", "Slow"], correct: 1 },
+                    { question: "What is the meaning of 'ambivalent'?", options: ["Having mixed feelings", "Very happy", "Completely sure", "Extremely angry"], correct: 0 },
+                    { question: "What does 'cynical' mean?", options: ["Trusting", "Believing people are motivated by self-interest", "Optimistic", "Naive"], correct: 1 },
+                    { question: "What is the antonym of 'verbose'?", options: ["Wordy", "Concise", "Loud", "Quiet"], correct: 1 },
+                    { question: "What does 'altruistic' mean?", options: ["Selfish", "Concerned for others", "Greedy", "Lazy"], correct: 1 },
+                    { question: "What is the meaning of 'esoteric'?", options: ["Common knowledge", "Intended for a small group", "Public", "Simple"], correct: 1 },
+                    { question: "What does 'sycophant' mean?", options: ["A brave person", "A flatterer", "A leader", "A teacher"], correct: 1 },
+                    { question: "What is the synonym of 'obfuscate'?", options: ["Clarify", "Confuse", "Explain", "Reveal"], correct: 1 },
+                    { question: "What does 'quixotic' mean?", options: ["Realistic", "Extremely idealistic", "Practical", "Ordinary"], correct: 1 },
+                    { question: "What is the meaning of 'sanguine'?", options: ["Pessimistic", "Optimistic", "Angry", "Sad"], correct: 1 },
+                    { question: "What does 'lugubrious' mean?", options: ["Happy", "Mournful", "Excited", "Calm"], correct: 1 },
+                    { question: "What is the antonym of 'mellifluous'?", options: ["Harsh-sounding", "Sweet-sounding", "Loud", "Soft"], correct: 0 },
+                    { question: "What does 'perspicacious' mean?", options: ["Dull", "Having keen insight", "Slow", "Confused"], correct: 1 },
+                    { question: "What is the meaning of 'surreptitious'?", options: ["Open", "Secretive", "Honest", "Direct"], correct: 1 },
+                    { question: "What does 'taciturn' mean?", options: ["Talkative", "Reserved in speech", "Loud", "Funny"], correct: 1 },
+                    { question: "What is the synonym of 'ubiquitous'?", options: ["Rare", "Everywhere", "Hidden", "Special"], correct: 1 },
+                    { question: "What does 'zeitgeist' mean?", options: ["Time travel", "Spirit of the times", "Future prediction", "Past memory"], correct: 1 }
+                ]
+            },
+            {
+                id: 2,
+                title: "Guess the Word",
+                easyQuestions: [
+                    { definition: "A large body of water surrounded by land", answer: "lake", hint: "Starts with 'l'" },
+                    { definition: "A place where you sleep", answer: "bed", hint: "Starts with 'b'" },
+                    { definition: "A yellow fruit", answer: "banana", hint: "Starts with 'b'" },
+                    { definition: "The opposite of up", answer: "down", hint: "Starts with 'd'" },
+                    { definition: "A vehicle with four wheels", answer: "car", hint: "Starts with 'c'" },
+                    { definition: "What you drink when thirsty", answer: "water", hint: "Starts with 'w'" },
+                    { definition: "The color of snow", answer: "white", hint: "Starts with 'w'" },
+                    { definition: "A place to cook food", answer: "kitchen", hint: "Starts with 'k'" },
+                    { definition: "What you wear on your feet", answer: "shoes", hint: "Starts with 's'" },
+                    { definition: "The star that gives us light", answer: "sun", hint: "Starts with 's'" }
+                ],
+                hardQuestions: [
+                    { definition: "A person who travels to unknown places to discover new things", answer: "explorer", hint: "Starts with 'e'" },
+                    { definition: "The study of stars and planets", answer: "astronomy", hint: "Starts with 'a'" },
+                    { definition: "A place where books are kept and read", answer: "library", hint: "Starts with 'l'" },
+                    { definition: "A person who studies the weather", answer: "meteorologist", hint: "Starts with 'm'" },
+                    { definition: "The fear of spiders", answer: "arachnophobia", hint: "Starts with 'a'" },
+                    { definition: "A government ruled by a single person with unlimited power", answer: "dictatorship", hint: "Starts with 'd'" },
+                    { definition: "The quality of being honest and having strong moral principles", answer: "integrity", hint: "Starts with 'i'" },
+                    { definition: "A person who is skilled in mathematics", answer: "mathematician", hint: "Starts with 'm'" },
+                    { definition: "The scientific study of the mind and behavior", answer: "psychology", hint: "Starts with 'p'" },
+                    { definition: "A person who writes dictionaries", answer: "lexicographer", hint: "Starts with 'l'" },
+                    { definition: "The state of being unable to decide", answer: "indecisiveness", hint: "Starts with 'i'" },
+                    { definition: "A person who collects coins", answer: "numismatist", hint: "Starts with 'n'" },
+                    { definition: "The fear of heights", answer: "acrophobia", hint: "Starts with 'a'" },
+                    { definition: "A person who studies fossils", answer: "paleontologist", hint: "Starts with 'p'" },
+                    { definition: "The art of beautiful handwriting", answer: "calligraphy", hint: "Starts with 'c'" },
+                    { definition: "A person who is fluent in many languages", answer: "polyglot", hint: "Starts with 'p'" },
+                    { definition: "The fear of water", answer: "hydrophobia", hint: "Starts with 'h'" },
+                    { definition: "A person who studies birds", answer: "ornithologist", hint: "Starts with 'o'" },
+                    { definition: "The fear of enclosed spaces", answer: "claustrophobia", hint: "Starts with 'c'" },
+                    { definition: "A person who makes maps", answer: "cartographer", hint: "Starts with 'c'" },
+                    { definition: "The fear of dogs", answer: "cynophobia", hint: "Starts with 'c'" },
+                    { definition: "A person who studies insects", answer: "entomologist", hint: "Starts with 'e'" },
+                    { definition: "The fear of flying", answer: "aviophobia", hint: "Starts with 'a'" },
+                    { definition: "A person who studies fish", answer: "ichthyologist", hint: "Starts with 'i'" },
+                    { definition: "The fear of thunder and lightning", answer: "astraphobia", hint: "Starts with 'a'" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Sentence Builder",
+                easyQuestions: [
+                    { words: ["cat", "The", "sleeps", "on", "the", "mat"], correct: "The cat sleeps on the mat" },
+                    { words: ["goes", "She", "school", "to", "every", "day"], correct: "She goes to school every day" },
+                    { words: ["like", "I", "ice", "cream"], correct: "I like ice cream" },
+                    { words: ["plays", "He", "football", "on", "Sundays"], correct: "He plays football on Sundays" },
+                    { words: ["are", "We", "happy", "today"], correct: "We are happy today" },
+                    { words: ["reads", "My", "mother", "books"], correct: "My mother reads books" },
+                    { words: ["drink", "They", "coffee", "in", "the", "morning"], correct: "They drink coffee in the morning" },
+                    { words: ["is", "The", "sky", "blue"], correct: "The sky is blue" },
+                    { words: ["love", "I", "my", "family"], correct: "I love my family" },
+                    { words: ["walks", "The", "dog", "in", "the", "park"], correct: "The dog walks in the park" }
+                ],
+                hardQuestions: [
+                    { words: ["dog", "The", "park", "in", "runs", "the"], correct: "The dog runs in the park" },
+                    { words: ["school", "goes", "She", "to", "every", "day"], correct: "She goes to school every day" },
+                    { words: ["book", "reading", "am", "I", "a", "interesting"], correct: "I am reading an interesting book" },
+                    { words: ["weather", "beautiful", "The", "is", "today"], correct: "The weather is beautiful today" },
+                    { words: ["homework", "doing", "are", "They", "their"], correct: "They are doing their homework" },
+                    { words: ["teacher", "Our", "explaining", "is", "the", "lesson"], correct: "Our teacher is explaining the lesson" },
+                    { words: ["friends", "with", "playing", "He", "is", "his"], correct: "He is playing with his friends" },
+                    { words: ["dinner", "cooking", "Mother", "is", "delicious", "a"], correct: "Mother is cooking a delicious dinner" },
+                    { words: ["exam", "studying", "for", "I", "am", "the"], correct: "I am studying for the exam" },
+                    { words: ["movie", "watching", "We", "an", "interesting", "are"], correct: "We are watching an interesting movie" },
+                    { words: ["house", "cleaning", "They", "their", "are"], correct: "They are cleaning their house" },
+                    { words: ["music", "listening", "to", "She", "is", "loud"], correct: "She is listening to loud music" },
+                    { words: ["project", "working", "on", "a", "difficult", "He", "is"], correct: "He is working on a difficult project" },
+                    { words: ["garden", "watering", "the", "flowers", "in", "She", "is"], correct: "She is watering the flowers in the garden" },
+                    { words: ["letter", "writing", "a", "long", "I", "am"], correct: "I am writing a long letter" },
+                    { words: ["computer", "fixing", "My", "father", "is", "the"], correct: "My father is fixing the computer" },
+                    { words: ["cake", "baking", "a", "chocolate", "She", "is"], correct: "She is baking a chocolate cake" },
+                    { words: ["homework", "helping", "with", "He", "me", "is", "my"], correct: "He is helping me with my homework" },
+                    { words: ["pictures", "taking", "They", "are", "beautiful"], correct: "They are taking beautiful pictures" },
+                    { words: ["story", "telling", "an", "interesting", "She", "is"], correct: "She is telling an interesting story" },
+                    { words: ["problems", "solving", "math", "We", "are", "difficult"], correct: "We are solving difficult math problems" },
+                    { words: ["dinner", "preparing", "for", "They", "are", "guests"], correct: "They are preparing dinner for guests" },
+                    { words: ["language", "learning", "a", "new", "I", "am"], correct: "I am learning a new language" },
+                    { words: ["exercise", "doing", "physical", "He", "is"], correct: "He is doing physical exercise" },
+                    { words: ["research", "conducting", "scientific", "They", "are"], correct: "They are conducting scientific research" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Grammar True or False",
+                easyQuestions: [
+                    { statement: "In English, we say 'I am go to school'.", correct: false },
+                    { statement: "'She like apples' is correct.", correct: false },
+                    { statement: "The plural of 'cat' is 'cats'.", correct: true },
+                    { statement: "'He don't like coffee' is correct.", correct: false },
+                    { statement: "We use 'a' before words that start with consonant sounds.", correct: true },
+                    { statement: "'They is happy' is correct.", correct: false },
+                    { statement: "The past tense of 'eat' is 'ate'.", correct: true },
+                    { statement: "'Me and John went to the store' is correct.", correct: false },
+                    { statement: "Adjectives describe nouns.", correct: true },
+                    { statement: "'I has a book' is correct.", correct: false }
+                ],
+                hardQuestions: [
+                    { statement: "In English, adjectives usually come before nouns.", correct: true },
+                    { statement: "'Me and him went to the store' is grammatically correct.", correct: false },
+                    { statement: "The past tense of 'go' is 'went'.", correct: true },
+                    { statement: "'None of the students have finished' is correct.", correct: false },
+                    { statement: "'Each of the boys are playing' is correct.", correct: false },
+                    { statement: "'The data is accurate' is acceptable in modern usage.", correct: true },
+                    { statement: "'I could care less' means the same as 'I couldn't care less'.", correct: false },
+                    { statement: "'Between you and I' is grammatically correct.", correct: false },
+                    { statement: "'Less people came today' is correct.", correct: false },
+                    { statement: "'Who did you give the book to?' is acceptable in informal English.", correct: true },
+                    { statement: "'Impactful' is a real word.", correct: true },
+                    { statement: "'Irregardless' is a standard English word.", correct: false },
+                    { statement: "'They was late' is correct in some dialects but not standard English.", correct: true },
+                    { statement: "'Different than' is always incorrect.", correct: false },
+                    { statement: "'Literally' can be used for emphasis in informal speech.", correct: true },
+                    { statement: "'Ain't' is never acceptable in any context.", correct: false },
+                    { statement: "'Hopefully' can be used as a sentence adverb.", correct: true },
+                    { statement: "'Data' is always plural.", correct: false },
+                    { statement: "'Due to' and 'because of' are always interchangeable.", correct: false },
+                    { statement: "'Farther' and 'further' mean exactly the same thing.", correct: false },
+                    { statement: "'Who' is used for subjects and 'whom' for objects.", correct: true },
+                    { statement: "'That' and 'which' are always interchangeable.", correct: false },
+                    { statement: "'Lie' and 'lay' have the same meaning.", correct: false },
+                    { statement: "'Bring' and 'take' can be used interchangeably.", correct: false },
+                    { statement: "'Good' and 'well' mean the same thing.", correct: false }
+                ]
+            },
+            {
+                id: 5,
+                title: "English Adventure Story",
+                easyQuestions: [
+                    { story: "Once upon a time, there was a ___ cat.", options: ["black", "night", "kite", "light"], correct: 0 },
+                    { story: "The cat lived in a small ___.", options: ["village", "villager", "villaging", "villages"], correct: 0 },
+                    { story: "Every day, the cat would ___ in the garden.", options: ["play", "played", "playing", "plays"], correct: 0 },
+                    { story: "One day, the cat found a ___ bone.", options: ["big", "bigger", "biggest", "bigly"], correct: 0 },
+                    { story: "The cat was very ___ about the bone.", options: ["happy", "happily", "happiness", "happier"], correct: 0 },
+                    { story: "The cat decided to ___ the bone home.", options: ["take", "took", "taking", "takes"], correct: 0 },
+                    { story: "On the way home, the cat met a ___ dog.", options: ["friendly", "friend", "friendliness", "friends"], correct: 0 },
+                    { story: "The dog wanted to ___ the bone too.", options: ["have", "had", "having", "has"], correct: 0 },
+                    { story: "The cat and dog became good ___.", options: ["friends", "friend", "friendship", "friendly"], correct: 0 },
+                    { story: "They shared the bone and lived ___ ever after.", options: ["happily", "happy", "happiness", "happier"], correct: 0 }
+                ],
+                hardQuestions: [
+                    { story: "Once upon a time, there was a brave ___ who lived in a small village.", options: ["knight", "night", "kite", "light"], correct: 0 },
+                    { story: "The ___ decided to explore the mysterious forest beyond the mountains.", options: ["adventurer", "adventure", "adventurous", "adventuring"], correct: 0 },
+                    { story: "After many days of travel, they finally found a hidden ___ filled with treasure.", options: ["cave", "cavity", "cavalry", "caveman"], correct: 0 },
+                    { story: "Inside the cave, they encountered a fearsome ___ guarding the treasure.", options: ["dragon", "dragons", "dragony", "dragoned"], correct: 0 },
+                    { story: "The ___ was sleeping peacefully on a pile of gold coins.", options: ["creature", "creatures", "creature's", "creatures'"], correct: 0 },
+                    { story: "With great courage, the adventurer approached the ___ silently.", options: ["beast", "beasts", "beasty", "beasted"], correct: 0 },
+                    { story: "Suddenly, the dragon opened its enormous ___ and roared loudly.", options: ["eyes", "eye", "eying", "eyed"], correct: 0 },
+                    { story: "The adventurer drew their sword and prepared for a fierce ___.", options: ["battle", "battles", "battling", "battled"], correct: 0 },
+                    { story: "After a long and difficult fight, the adventurer emerged ___.", options: ["victorious", "victory", "victories", "victoriously"], correct: 0 },
+                    { story: "They took only one small ___ as a souvenir and left the rest.", options: ["gem", "gems", "gemming", "gemmed"], correct: 0 },
+                    { story: "The journey back home was much ___ than the journey there.", options: ["easier", "easy", "easiest", "easily"], correct: 0 },
+                    { story: "When they returned to the village, everyone celebrated their ___.", options: ["bravery", "brave", "bravely", "braver"], correct: 0 },
+                    { story: "The adventurer became a local ___ and told stories of their quest.", options: ["hero", "heroes", "heroic", "heroically"], correct: 0 },
+                    { story: "Years later, children would listen with wide ___ to these tales.", options: ["eyes", "eye", "eying", "eyed"], correct: 0 },
+                    { story: "The small gem became a family ___ passed down through generations.", options: ["heirloom", "heirlooms", "heirlooming", "heirloomed"], correct: 0 },
+                    { story: "The forest remained mysterious, waiting for the next ___ to explore it.", options: ["adventurer", "adventure", "adventurous", "adventuring"], correct: 0 },
+                    { story: "Legends say that the dragon still guards the ___ deep within the cave.", options: ["treasure", "treasures", "treasuring", "treasured"], correct: 0 },
+                    { story: "Many have tried to find it, but none have been as ___ as our hero.", options: ["successful", "success", "successfully", "succeed"], correct: 0 },
+                    { story: "The tale serves as a reminder that ___ comes to those who dare.", options: ["fortune", "fortunes", "fortuning", "fortuned"], correct: 0 },
+                    { story: "And so, the legend of the brave adventurer lives on in the hearts of the ___.", options: ["villagers", "village", "villaging", "villaged"], correct: 0 },
+                    { story: "Their story inspires others to follow their own path of ___.", options: ["discovery", "discover", "discovering", "discovered"], correct: 0 },
+                    { story: "For in every person lies the potential for great ___.", options: ["adventure", "adventures", "adventurous", "adventuring"], correct: 0 },
+                    { story: "The end of one journey is merely the ___ of another.", options: ["beginning", "begin", "beginning", "begun"], correct: 0 },
+                    { story: "And thus concludes our tale of courage, ___ and mystery.", options: ["perseverance", "persevere", "persevering", "persevered"], correct: 0 },
+                    { story: "May your own adventures be filled with wonder and ___!", options: ["joy", "joys", "joyful", "joyfully"], correct: 0 }
+                ]
+            },
+            {
+                id: 6,
+                title: "Word Matching Game",
+                easyQuestions: [
+                    { pairs: [{ word: "happy", meaning: "feeling joy or pleasure" }, { word: "sad", meaning: "feeling unhappy or sorrowful" }, { word: "angry", meaning: "feeling or showing strong annoyance" }, { word: "tired", meaning: "needing rest or sleep" }, { word: "hungry", meaning: "wanting food" }, { word: "thirsty", meaning: "wanting to drink" }, { word: "cold", meaning: "low temperature" }, { word: "hot", meaning: "high temperature" }, { word: "big", meaning: "large in size" }, { word: "small", meaning: "little in size" }] }
+                ],
+                hardQuestions: [
+                    { pairs: [{ word: "ephemeral", meaning: "lasting for a very short time" }, { word: "benevolent", meaning: "kind and generous" }, { word: "meticulous", meaning: "very careful and precise" }, { word: "gregarious", meaning: "sociable and outgoing" }, { word: "ubiquitous", meaning: "present everywhere" }, { word: "serendipity", meaning: "finding something good without looking for it" }, { word: "eloquent", meaning: "fluent and persuasive in speaking" }, { word: "pragmatic", meaning: "practical and realistic" }, { word: "resilient", meaning: "able to recover quickly from difficulties" }, { word: "ambivalent", meaning: "having mixed feelings" }, { word: "cynical", meaning: "believing people are motivated by self-interest" }, { word: "verbose", meaning: "using more words than needed" }, { word: "altruistic", meaning: "concerned for others rather than oneself" }, { word: "esoteric", meaning: "intended for a small group with specialized knowledge" }, { word: "sycophant", meaning: "a person who flatters powerful people" }, { word: "obfuscate", meaning: "to confuse or bewilder" }, { word: "quixotic", meaning: "extremely idealistic and unrealistic" }, { word: "sanguine", meaning: "optimistic and positive" }, { word: "lugubrious", meaning: "looking or sounding sad and dismal" }, { word: "mellifluous", meaning: "sweet or musical sounding" }, { word: "perspicacious", meaning: "having keen insight and understanding" }, { word: "surreptitious", meaning: "kept secret, especially because it would not be approved of" }, { word: "taciturn", meaning: "reserved or uncommunicative in speech" }, { word: "zeitgeist", meaning: "the defining spirit or mood of a particular period of history" }, { word: "indecisive", meaning: "unable to make decisions quickly" }] }
+                ]
+            },
+            {
+                id: 7,
+                title: "Spelling Challenge",
+                easyQuestions: [
+                    { word: "cat", hint: "A small domesticated carnivorous mammal" },
+                    { word: "dog", hint: "A domesticated carnivorous mammal" },
+                    { word: "house", hint: "A building for human habitation" },
+                    { word: "school", hint: "An institution for educating children" },
+                    { word: "book", hint: "A set of printed pages bound together" },
+                    { word: "water", hint: "A colorless, transparent, odorless liquid" },
+                    { word: "apple", hint: "A round fruit with red or green skin" },
+                    { word: "table", hint: "A piece of furniture with a flat top" },
+                    { word: "chair", hint: "A separate seat for one person" },
+                    { word: "phone", hint: "A device used to make calls" }
+                ],
+                hardQuestions: [
+                    { word: "beautiful", hint: "Describes something that is pleasing to look at" },
+                    { word: "necessary", hint: "Something that is needed or required" },
+                    { word: "restaurant", hint: "A place where people pay to sit and eat meals" },
+                    { word: "accommodation", hint: "A place where someone can live or stay" },
+                    { word: "embarrassment", hint: "The feeling of shame or awkwardness" },
+                    { word: "conscientious", hint: "Wishing to do what is right, especially to do one's work properly" },
+                    { word: "millennium", hint: "A period of one thousand years" },
+                    { word: "harassment", hint: "Aggressive pressure or intimidation" },
+                    { word: "maintenance", hint: "The process of maintaining something" },
+                    { word: "privilege", hint: "A special right, advantage, or immunity granted to someone" },
+                    { word: "occurrence", hint: "An incident or event" },
+                    { word: "judgment", hint: "The ability to make considered decisions" },
+                    { word: "existence", hint: "The fact or state of living or having objective reality" },
+                    { word: "definitely", hint: "Without doubt" },
+                    { word: "separate", hint: "Forming or viewed as a unit apart or by itself" },
+                    { word: "recommend", hint: "Put forward with approval as being suitable for a purpose" },
+                    { word: "government", hint: "The governing body of a nation" },
+                    { word: "achievement", hint: "A thing done successfully with effort" },
+                    { word: "experience", hint: "Practical contact with and observation of facts or events" },
+                    { word: "knowledge", hint: "Facts, information, and skills acquired through experience" },
+                    { word: "environment", hint: "The surroundings or conditions in which a person lives" },
+                    { word: "difference", hint: "A point or way in which people or things are unlike" },
+                    { word: "reference", hint: "The action of mentioning or alluding to something" },
+                    { word: "conference", hint: "A formal meeting for discussion" },
+                    { word: "appearance", hint: "The way that someone or something looks" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Daily Conversation Quiz",
+                easyQuestions: [
+                    { situation: "Someone says: 'Hello!'", options: ["Hi!", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to ask someone's name", options: ["What's your name?", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "Someone says: 'Thank you!'", options: ["You're welcome!", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to say goodbye", options: ["Goodbye!", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "Someone asks: 'How are you?'", options: ["I'm fine, thank you!", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to ask for water", options: ["Can I have some water, please?", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "Someone says: 'I'm sorry.'", options: ["It's okay.", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to introduce yourself", options: ["My name is...", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "Someone says: 'Nice to meet you!'", options: ["Nice to meet you too!", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to ask the time", options: ["What time is it?", "Go away!", "I don't know.", "What time is it?"], correct: 0 }
+                ],
+                hardQuestions: [
+                    { situation: "Someone says: 'How are you?'", options: ["I'm fine, thank you. And you?", "Go away!", "I don't know.", "What time is it?"], correct: 0 },
+                    { situation: "You want to ask someone for help politely", options: ["Can you help me, please?", "Give me that!", "Do it now!", "I need this!"], correct: 0 },
+                    { situation: "Someone thanks you", options: ["You're welcome!", "No problem!", "Sure thing!", "All of the above"], correct: 3 },
+                    { situation: "You accidentally bump into someone", options: ["I'm so sorry!", "Watch where you're going!", "It's your fault!", "Be careful!"], correct: 0 },
+                    { situation: "Someone invites you to a party", options: ["Thank you for the invitation!", "I don't want to go.", "Parties are boring.", "Maybe later."], correct: 0 },
+                    { situation: "You don't understand what someone said", options: ["Could you please repeat that?", "I don't care.", "Speak louder!", "That's stupid."], correct: 0 },
+                    { situation: "Someone compliments your outfit", options: ["Thank you! That's very kind of you.", "It's nothing special.", "I bought it cheap.", "Do you like it?"], correct: 0 },
+                    { situation: "You need to leave a conversation politely", options: ["It was nice talking to you, but I need to go now.", "I'm bored.", "This is boring.", "I have to go."], correct: 0 },
+                    { situation: "Someone asks for your opinion on a sensitive topic", options: ["That's an interesting perspective.", "You're wrong.", "I disagree completely.", "That's stupid."], correct: 0 },
+                    { situation: "You receive unexpected bad news", options: ["I'm really sorry to hear that.", "That's terrible!", "What happened?", "Oh no!"], correct: 0 },
+                    { situation: "Someone is sharing exciting news", options: ["That's wonderful! Congratulations!", "Really?", "I don't believe you.", "So what?"], correct: 0 },
+                    { situation: "You're running late for a meeting", options: ["I apologize for being late.", "Sorry I'm late.", "Traffic was bad.", "All of the above"], correct: 3 },
+                    { situation: "Someone offers you food you don't like", options: ["No thank you, but it looks delicious.", "I hate that food.", "That's disgusting.", "I'm not hungry."], correct: 0 },
+                    { situation: "You need to interrupt someone politely", options: ["Excuse me, may I interrupt for a moment?", "Hey!", "Listen to me!", "Stop talking!"], correct: 0 },
+                    { situation: "Someone asks about your weekend plans", options: ["I'm planning to relax at home.", "None of your business.", "Why do you care?", "I don't know."], correct: 0 },
+                    { situation: "You want to decline an invitation politely", options: ["Thank you for thinking of me, but I can't make it.", "I don't want to go.", "That sounds boring.", "Maybe next time."], correct: 0 },
+                    { situation: "Someone is struggling with a heavy bag", options: ["Can I help you with that?", "That looks heavy.", "Be careful!", "Let me carry that for you."], correct: 0 },
+                    { situation: "You're introduced to someone new", options: ["It's a pleasure to meet you.", "Hi.", "What's your name?", "Nice to meet you."], correct: 0 },
+                    { situation: "Someone shares a personal problem", options: ["I'm here if you need to talk.", "That's not my problem.", "You should get over it.", "Everyone has problems."], correct: 0 },
+                    { situation: "You need to ask for clarification", options: ["Could you explain that a bit more?", "I don't understand.", "What do you mean?", "That doesn't make sense."], correct: 0 },
+                    { situation: "Someone is celebrating a birthday", options: ["Happy Birthday! Wishing you all the best.", "Another year older!", "Happy Birthday.", "Have a good one."], correct: 0 },
+                    { situation: "You're asked to keep a secret", options: ["Of course, I won't tell anyone.", "Okay.", "I'll try.", "Sure."], correct: 0 },
+                    { situation: "Someone is nervous before a presentation", options: ["You'll do great! Just be yourself.", "Don't be nervous.", "It's just a presentation.", "Everyone gets nervous."], correct: 0 },
+                    { situation: "You need to apologize for a mistake", options: ["I sincerely apologize for my mistake.", "Sorry about that.", "My apologies.", "All of the above"], correct: 3 },
+                    { situation: "Someone asks how your family is", options: ["They're doing well, thank you for asking.", "Fine.", "Good.", "Okay."], correct: 0 }
+                ]
+            },
+            {
+                id: 9,
+                title: "Tenses Master",
+                easyQuestions: [
+                    { sentence: "She ___ to school every day.", options: ["go", "goes", "went", "gone"], correct: 1 },
+                    { sentence: "They ___ football yesterday.", options: ["play", "plays", "played", "playing"], correct: 2 },
+                    { sentence: "I ___ a book now.", options: ["read", "reads", "am reading", "readed"], correct: 2 },
+                    { sentence: "He ___ his homework tomorrow.", options: ["do", "does", "will do", "did"], correct: 2 },
+                    { sentence: "We ___ to the park last weekend.", options: ["go", "goes", "went", "gone"], correct: 2 },
+                    { sentence: "She ___ English for two years.", options: ["study", "studies", "has studied", "studied"], correct: 2 },
+                    { sentence: "They ___ dinner when I called.", options: ["eat", "ate", "were eating", "have eaten"], correct: 2 },
+                    { sentence: "I ___ to Paris next summer.", options: ["go", "will go", "went", "have gone"], correct: 1 },
+                    { sentence: "He ___ his car last month.", options: ["buy", "buys", "bought", "has bought"], correct: 2 },
+                    { sentence: "We ___ TV every evening.", options: ["watch", "watches", "watched", "watching"], correct: 0 }
+                ],
+                hardQuestions: [
+                    { sentence: "She ___ to school every day.", options: ["go", "goes", "went", "has gone"], correct: 1 },
+                    { sentence: "They ___ football when it started raining.", options: ["played", "were playing", "have played", "play"], correct: 1 },
+                    { sentence: "By next year, I ___ English for five years.", options: ["will study", "will be studying", "will have studied", "study"], correct: 2 },
+                    { sentence: "If I ___ you, I would take the job.", options: ["am", "was", "were", "have been"], correct: 2 },
+                    { sentence: "She ___ here since 2010.", options: ["lives", "lived", "has lived", "had lived"], correct: 2 },
+                    { sentence: "By the time we arrived, the movie ___ already ___ .", options: ["has, started", "had, started", "was, starting", "started"], correct: 1 },
+                    { sentence: "I wish I ___ taller.", options: ["am", "was", "were", "will be"], correct: 2 },
+                    { sentence: "He ___ his keys before he left the house.", options: ["had lost", "lost", "has lost", "loses"], correct: 0 },
+                    { sentence: "The train ___ by the time we get to the station.", options: ["will leave", "will have left", "leaves", "left"], correct: 1 },
+                    { sentence: "She ___ to me while I ___ dinner.", options: ["talked, cooked", "was talking, cooked", "talked, was cooking", "was talking, was cooking"], correct: 3 },
+                    { sentence: "If he ___ harder, he would have passed the exam.", options: ["studied", "had studied", "studies", "has studied"], correct: 1 },
+                    { sentence: "I ___ never ___ such a beautiful sunset before.", options: ["have, seen", "had, seen", "saw", "see"], correct: 0 },
+                    { sentence: "They ___ for three hours when the storm began.", options: ["walked", "were walking", "had been walking", "have walked"], correct: 2 },
+                    { sentence: "By 2025, she ___ her degree.", options: ["will complete", "will have completed", "completes", "completed"], correct: 1 },
+                    { sentence: "He ___ in London for five years before moving to Paris.", options: ["lived", "has lived", "had lived", "was living"], correct: 2 },
+                    { sentence: "I ___ you if I ___ your number.", options: ["would call, had", "will call, have", "called, had", "would have called, had"], correct: 0 },
+                    { sentence: "She ___ the report by tomorrow afternoon.", options: ["will finish", "will have finished", "finishes", "finished"], correct: 1 },
+                    { sentence: "When I ___ home, my brother ___ video games.", options: ["got, played", "got, was playing", "had got, played", "was getting, played"], correct: 1 },
+                    { sentence: "If it ___ tomorrow, we ___ the picnic.", options: ["rains, will cancel", "will rain, cancel", "rained, would cancel", "had rained, would have canceled"], correct: 0 },
+                    { sentence: "I ___ to Spain twice last year.", options: ["went", "have gone", "had gone", "was going"], correct: 0 },
+                    { sentence: "She ___ her homework before dinner yesterday.", options: ["finished", "had finished", "has finished", "was finishing"], correct: 1 },
+                    { sentence: "By the end of this month, I ___ here for ten years.", options: ["will work", "will have worked", "work", "worked"], correct: 1 },
+                    { sentence: "He ___ tired because he ___ all day.", options: ["was, worked", "was, had worked", "is, has worked", "had been, worked"], correct: 1 },
+                    { sentence: "I ___ you as soon as I ___ the results.", options: ["will call, get", "call, get", "called, got", "would call, got"], correct: 0 },
+                    { sentence: "They ___ married for twenty years next June.", options: ["will be", "will have been", "are", "were"], correct: 1 }
+                ]
+            },
+            {
+                id: 10,
+                title: "English Fun Quiz",
+                easyQuestions: [
+                    { question: "How many letters are in the English alphabet?", options: ["24", "25", "26", "27"], correct: 2 },
+                    { question: "Which word is spelled correctly?", options: ["recieve", "receive", "recive", "receve"], correct: 1 },
+                    { question: "What is the most common letter in English?", options: ["A", "E", "T", "O"], correct: 1 },
+                    { question: "How many vowels are in the English alphabet?", options: ["4", "5", "6", "7"], correct: 1 },
+                    { question: "Which is NOT a color?", options: ["Red", "Blue", "Green", "Table"], correct: 3 },
+                    { question: "What is the opposite of 'up'?", options: ["Down", "Left", "Right", "Middle"], correct: 0 },
+                    { question: "Which animal says 'meow'?", options: ["Dog", "Cat", "Bird", "Cow"], correct: 1 },
+                    { question: "What do you use to write?", options: ["Pen", "Chair", "Table", "Book"], correct: 0 },
+                    { question: "Which is a fruit?", options: ["Carrot", "Potato", "Apple", "Bread"], correct: 2 },
+                    { question: "What color is the sky?", options: ["Green", "Blue", "Red", "Yellow"], correct: 1 }
+                ],
+                hardQuestions: [
+                    { question: "How many letters are in the English alphabet?", options: ["24", "25", "26", "27"], correct: 2 },
+                    { question: "Which word is spelled correctly?", options: ["recieve", "receive", "recive", "receve"], correct: 1 },
+                    { question: "What is the most common letter in English?", options: ["A", "E", "T", "O"], correct: 1 },
+                    { question: "Which word has the most definitions in English?", options: ["Run", "Set", "Get", "Go"], correct: 1 },
+                    { question: "What is the longest word in English with only one vowel?", options: ["Strengths", "Lengths", "Widths", "Depths"], correct: 0 },
+                    { question: "Which letter starts the most words in English?", options: ["S", "T", "A", "C"], correct: 0 },
+                    { question: "What is the shortest complete sentence in English?", options: ["Go.", "I am.", "It is.", "Yes."], correct: 0 },
+                    { question: "Which word takes 3 hours to pronounce?", options: ["Supercalifragilisticexpialidocious", "Pneumonoultramicroscopicsilicovolcanoconiosis", "Antidisestablishmentarianism", "Floccinaucinihilipilification"], correct: 1 },
+                    { question: "What is the most commonly used word in English?", options: ["The", "I", "You", "And"], correct: 0 },
+                    { question: "Which word is the same backwards and forwards?", options: ["Level", "World", "English", "Quiz"], correct: 0 },
+                    { question: "How many different ways can 'ough' be pronounced?", options: ["4", "6", "8", "10"], correct: 2 },
+                    { question: "What is the fear of long words called?", options: ["Hippopotomonstrosesquipedaliophobia", "Claustrophobia", "Arachnophobia", "Acrophobia"], correct: 0 },
+                    { question: "Which word contains all vowels in order?", options: ["Education", "Facetious", "Abstemious", "Sequoia"], correct: 2 },
+                    { question: "What is the only English word with three consecutive double letters?", options: ["Bookkeeper", "Sweettooth", "Bookkeeping", "Goddessship"], correct: 0 },
+                    { question: "Which letter is never silent in English?", options: ["V", "Z", "J", "Q"], correct: 0 },
+                    { question: "What is the origin of the word 'goodbye'?", options: ["God be with ye", "Go by", "God buy", "Good by"], correct: 0 },
+                    { question: "Which word has the most syllables?", options: ["Antidisestablishmentarianism", "Pneumonoultramicroscopicsilicovolcanoconiosis", "Supercalifragilisticexpialidocious", "Hippopotomonstrosesquipedaliophobia"], correct: 1 },
+                    { question: "What is the only English word that ends in 'mt'?", options: ["Dreamt", "Amount", "Comment", "Moment"], correct: 0 },
+                    { question: "Which word is spelled the same upside down?", options: ["SWIMS", "NOON", "MOM", "DAD"], correct: 0 },
+                    { question: "What is the longest word that can be typed with only the left hand?", options: ["Stewardesses", "Sweater", "Restlessness", "Dessert"], correct: 0 },
+                    { question: "Which word has no perfect rhyme in English?", options: ["Orange", "Silver", "Purple", "Month"], correct: 0 },
+                    { question: "What is the most frequently used consonant in English?", options: ["T", "N", "S", "R"], correct: 2 },
+                    { question: "Which word contains all letters of the word 'facetious'?", options: ["Facetious", "Abstemious", "Education", "Sequoia"], correct: 0 },
+                    { question: "What is the only English word with five consecutive vowels?", options: ["Queueing", "Aqueous", "Euouae", "Sequoia"], correct: 2 },
+                    { question: "Which word is the same in plural form?", options: ["Sheep", "Fish", "Deer", "All of the above"], correct: 3 }
+                ]
+            }
+        ];
+
+        // Game state
+        let currentGame = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswer = null;
+        let selectedWords = [];
+        let showHint = false;
+        let currentMode = 'easy';
+        let totalQuestions = 10;
+
+        // DOM Elements
+        const mainMenu = document.getElementById('main-menu');
+        const modeScreen = document.getElementById('mode-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const modeGameTitle = document.getElementById('mode-game-title');
+        const gameTitle = document.getElementById('game-title');
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const trueFalseContainer = document.getElementById('true-false-container');
+        const inputContainer = document.getElementById('input-container');
+        const userInput = document.getElementById('user-input');
+        const hintBtn = document.getElementById('hint-btn');
+        const hintText = document.getElementById('hint-text');
+        const wordsContainer = document.getElementById('words-container');
+        const sentenceDisplay = document.getElementById('sentence-display');
+        const feedback = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submit-btn');
+        const finalScore = document.getElementById('final-score');
+        const resultMessage = document.getElementById('result-message');
+
+        // Select game
+        function selectGame(gameId) {
+            currentGame = games.find(game => game.id === gameId);
+            modeGameTitle.textContent = currentGame.title;
+            mainMenu.style.display = 'none';
+            modeScreen.style.display = 'block';
+        }
+
+        // Start game with mode
+        function startGameWithMode(mode) {
+            currentMode = mode;
+            totalQuestions = mode === 'easy' ? 10 : 25;
+            currentQuestionIndex = 0;
+            score = 0;
+            showHint = false;
+            
+            modeScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        // Load question
+        function loadQuestion() {
+            const questions = currentMode === 'easy' ? currentGame.easyQuestions : currentGame.hardQuestions;
+            const question = questions[currentQuestionIndex];
+            gameTitle.textContent = currentGame.title;
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1}/${totalQuestions}`;
+            
+            // Reset UI
+            optionsContainer.innerHTML = '';
+            trueFalseContainer.style.display = 'none';
+            inputContainer.style.display = 'none';
+            wordsContainer.style.display = 'none';
+            sentenceDisplay.style.display = 'none';
+            feedback.style.display = 'none';
+            userInput.value = '';
+            selectedWords = [];
+            showHint = false;
+            hintText.style.display = 'none';
+            hintBtn.textContent = 'Show Hint';
+            
+            // Set question text based on game type
+            if (currentGame.id === 1 || currentGame.id === 5 || currentGame.id === 8 || currentGame.id === 9 || currentGame.id === 10) {
+                questionText.textContent = question.question || question.situation || question.story || question.sentence;
+                renderMultipleChoice(question.options);
+            } else if (currentGame.id === 4) {
+                questionText.textContent = question.statement;
+                trueFalseContainer.style.display = 'flex';
+            } else if (currentGame.id === 2 || currentGame.id === 7) {
+                questionText.innerHTML = `<strong>Definition:</strong> "${question.definition || question.hint}"`;
+                inputContainer.style.display = 'block';
+                if (currentGame.id === 2) {
+                    hintBtn.style.display = 'inline-block';
+                    hintText.textContent = question.hint;
+                } else {
+                    hintBtn.style.display = 'none';
+                    // Show blanks for spelling
+                    const blanks = question.word.split('').map(() => '_').join(' ');
+                    questionText.innerHTML += `<br><br><strong>Your answer:</strong> ${blanks}`;
+                }
+            } else if (currentGame.id === 3) {
+                questionText.textContent = "Arrange these words to form a correct sentence:";
+                wordsContainer.style.display = 'flex';
+                sentenceDisplay.style.display = 'flex';
+                renderWords(question.words);
+            } else if (currentGame.id === 6) {
+                // Word matching game - simplified to multiple choice for this implementation
+                questionText.textContent = "Match the word with its correct meaning:";
+                const pairs = question.pairs;
+                const randomPair = pairs[Math.floor(Math.random() * pairs.length)];
+                const otherPairs = pairs.filter(p => p !== randomPair);
+                const randomOthers = otherPairs.sort(() => 0.5 - Math.random()).slice(0, 3);
+                const options = [randomPair.meaning, ...randomOthers.map(p => p.meaning)].sort(() => Math.random() - 0.5);
+                const correctIndex = options.indexOf(randomPair.meaning);
+                
+                questionText.textContent = `What does "${randomPair.word}" mean?`;
+                renderMultipleChoice(options);
+                // Store the correct answer for this specific question
+                currentGame.tempCorrect = correctIndex;
+            }
+            
+            submitBtn.disabled = false;
+            userAnswer = null;
+        }
+
+        // Render multiple choice options
+        function renderMultipleChoice(options) {
+            options.forEach((option, index) => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option-btn';
+                optionBtn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}.</span> ${option}`;
+                optionBtn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionBtn);
+            });
+        }
+
+        // Render words for sentence builder
+        function renderWords(words) {
+            // Shuffle words
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            wordsContainer.innerHTML = '';
+            shuffled.forEach(word => {
+                const wordBtn = document.createElement('button');
+                wordBtn.className = 'word-btn';
+                wordBtn.textContent = word;
+                wordBtn.onclick = () => toggleWord(word);
+                wordsContainer.appendChild(wordBtn);
+            });
+            updateSentenceDisplay();
+        }
+
+        // Toggle word selection
+        function toggleWord(word) {
+            if (selectedWords.includes(word)) {
+                selectedWords = selectedWords.filter(w => w !== word);
+            } else {
+                selectedWords.push(word);
+            }
+            updateSentenceDisplay();
+        }
+
+        // Update sentence display
+        function updateSentenceDisplay() {
+            const sentence = selectedWords.join(' ') || 'Your sentence will appear here...';
+            sentenceDisplay.textContent = sentence;
+        }
+
+        // Select option
+        function selectOption(index) {
+            if (userAnswer !== null) return;
+            userAnswer = index;
+            highlightSelectedOption(index);
+        }
+
+        // Highlight selected option
+        function highlightSelectedOption(index) {
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.style.borderColor = '#4f46e5';
+                    btn.style.backgroundColor = '#f0f9ff';
+                    btn.style.color = '#4f46e5';
+                }
+            });
+        }
+
+        // Select true/false
+        function selectTrueFalse(isTrue) {
+            if (userAnswer !== null) return;
+            userAnswer = isTrue;
+            highlightTrueFalse(isTrue);
+        }
+
+        // Highlight true/false
+        function highlightTrueFalse(isTrue) {
+            const trueBtn = document.querySelector('.true-btn');
+            const falseBtn = document.querySelector('.false-btn');
+            if (isTrue) {
+                trueBtn.style.borderColor = '#16a34a';
+                trueBtn.style.backgroundColor = '#f0fdf4';
+                trueBtn.style.color = '#16a34a';
+                falseBtn.style.borderColor = '#e2e8f0';
+                falseBtn.style.backgroundColor = 'white';
+                falseBtn.style.color = 'inherit';
+            } else {
+                falseBtn.style.borderColor = '#dc2626';
+                falseBtn.style.backgroundColor = '#fef2f2';
+                falseBtn.style.color = '#dc2626';
+                trueBtn.style.borderColor = '#e2e8f0';
+                trueBtn.style.backgroundColor = 'white';
+                trueBtn.style.color = 'inherit';
+            }
+        }
+
+        // Toggle hint
+        function toggleHint() {
+            showHint = !showHint;
+            hintText.style.display = showHint ? 'block' : 'none';
+            hintBtn.textContent = showHint ? 'Hide Hint' : 'Show Hint';
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            if (userAnswer === null && currentGame.id !== 2 && currentGame.id !== 3 && currentGame.id !== 7) {
+                alert('Please select an answer!');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            let isCorrect = false;
+            const questions = currentMode === 'easy' ? currentGame.easyQuestions : currentGame.hardQuestions;
+            const question = questions[currentQuestionIndex];
+            
+            if (currentGame.id === 2 || currentGame.id === 7) {
+                const answer = userInput.value.trim().toLowerCase();
+                isCorrect = answer === question.answer.toLowerCase() || answer === question.word.toLowerCase();
+                userAnswer = answer;
+            } else if (currentGame.id === 3) {
+                const userSentence = selectedWords.join(' ').toLowerCase();
+                const correctSentence = question.correct.toLowerCase();
+                isCorrect = userSentence === correctSentence;
+                userAnswer = userSentence;
+            } else if (currentGame.id === 4) {
+                isCorrect = userAnswer === question.correct;
+            } else if (currentGame.id === 6) {
+                // Use the temporarily stored correct answer
+                isCorrect = userAnswer === currentGame.tempCorrect;
+            } else {
+                isCorrect = userAnswer === question.correct;
+            }
+            
+            if (isCorrect) {
+                score++;
+                showFeedback(true, getCorrectMessage());
+            } else {
+                showFeedback(false, getIncorrectMessage());
+            }
+            
+            setTimeout(() => {
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 2000);
+        }
+
+        // Show feedback
+        function showFeedback(isCorrect, message) {
+            feedback.style.display = 'block';
+            feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = `<i class="fas fa-${isCorrect ? 'check-circle' : 'times-circle'}"></i> ${message}`;
+        }
+
+        // Get correct message
+        function getCorrectMessage() {
+            const messages = ["Correct! Well done!", "Great job!", "Perfect!", "Excellent!", "Awesome!"];
+            return messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        // Get incorrect message
+        function getIncorrectMessage() {
+            const questions = currentMode === 'easy' ? currentGame.easyQuestions : currentGame.hardQuestions;
+            const question = questions[currentQuestionIndex];
+            if (currentGame.id === 2 || currentGame.id === 7) {
+                return `Incorrect. The correct answer is: "${question.answer || question.word}"`;
+            } else if (currentGame.id === 3) {
+                return `Incorrect. The correct sentence is: "${question.correct}"`;
+            } else if (currentGame.id === 4) {
+                return `Incorrect. The correct answer is: ${question.correct ? 'True' : 'False'}`;
+            } else if (currentGame.id === 6) {
+                // For word matching, we need to reconstruct the correct pair
+                const pairs = question.pairs;
+                const randomPair = pairs[Math.floor(Math.random() * pairs.length)];
+                return `Incorrect. "${randomPair.word}" means "${randomPair.meaning}"`;
+            } else {
+                return `Incorrect. The correct answer is: ${question.options[question.correct]}`;
+            }
+        }
+
+        // Show result
+        function showResult() {
+            gameScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            
+            finalScore.textContent = `Your Score: ${score}/${totalQuestions}`;
+            
+            const percentage = (score / totalQuestions) * 100;
+            if (percentage === 100) {
+                resultMessage.textContent = "Perfect! 🎉";
+            } else if (percentage >= 80) {
+                resultMessage.textContent = "Excellent work! 👍";
+            } else if (percentage >= 60) {
+                resultMessage.textContent = "Good job! Keep it up! 💪";
+            } else if (percentage >= 40) {
+                resultMessage.textContent = "Not bad! Practice makes perfect! 📚";
+            } else {
+                resultMessage.textContent = "Keep practicing! You'll get better! 🌟";
+            }
+        }
+
+        // Exit game
+        function exitGame() {
+            if (confirm('Are you sure you want to exit the game?')) {
+                gameScreen.style.display = 'none';
+                mainMenu.style.display = 'block';
+            }
+        }
+
+        // Return to menu
+        function returnToMenu() {
+            resultScreen.style.display = 'none';
+            mainMenu.style.display = 'block';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Make sure main menu is visible
+            mainMenu.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
